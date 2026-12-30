@@ -63,7 +63,7 @@ rm -f scripts/emhd_cpp_crosscheck
 echo "[8/9] Dynamic primary-source literature audit"
 "$PYTHON" -B scripts/audit_literature.py
 
-echo "[9/9] Manifest check, 37-test tamper suite, and hygiene gate"
+echo "[9/9] Manifest check, 39-test tamper suite, and hygiene gate"
 if [[ "${BUILD_MANIFEST:-0}" == "1" ]]; then
   "$PYTHON" -B scripts/check_hygiene.py --build-manifest
 fi

@@ -168,6 +168,25 @@ def verify_symbolic_25d_identities() -> dict:
     assert sp.simplify(2 / p + 2 / q - 1) == 0
     # 3-term Young exponents: 1/2 (Db_2) + 1/q (nabla Da_2) + (q-2)/(2q) (Da_2) = 1
     assert sp.simplify(sp.Rational(1, 2) + 1 / q + 1 / p - 1) == 0
+    # Verify exact anisotropic (mu, nu) exponents in 3-term Young:
+    # (nu^(1/2) ||Db||_2) * (mu^(1/q) ||grad Da||_2^(2/q)) * (mu^(-1/q) nu^(-1/2) ||J^3||_q ||Da||_2^(1-2/q))
+    # Raising the 3rd factor to r3 = 2q/(q-2) gives:
+    #   mu^(-2/(q-2)) * nu^(-q/(q-2)) * ||J^3||_q^(2q/(q-2)) * ||Da||_2^2
+    r3_young = 2 * q / (q - 2)
+    mu_exp_1a3 = sp.simplify((-1 / q) * r3_young)
+    nu_exp_1a3 = sp.simplify((-sp.Rational(1, 2)) * r3_young)
+    Da_exp_1a3 = sp.simplify((1 - 2 / q) * r3_young)
+    assert sp.simplify(mu_exp_1a3 - (-2 / (q - 2))) == 0
+    assert sp.simplify(nu_exp_1a3 - (-q / (q - 2))) == 0
+    assert sp.simplify(Da_exp_1a3 - 2) == 0
+    # Scaling check under (mu, nu, a, b) -> lambda*(mu, nu, a, b), t -> t/lambda:
+    # LHS d/dt E_{2,1}, mu||grad Da||_2^2, nu||Db||_2^2 all scale as lambda^3.
+    rhs_lambda_exp_1a3 = sp.simplify(mu_exp_1a3 + nu_exp_1a3 + r3_young + Da_exp_1a3)
+    assert sp.simplify(rhs_lambda_exp_1a3 - 3) == 0
+    # Check q -> inf limit matches item 2 (mu^0 * nu^(-1) * ||J^3||_inf^2)
+    assert sp.limit(mu_exp_1a3, q, sp.oo) == 0
+    assert sp.limit(nu_exp_1a3, q, sp.oo) == -1
+    assert sp.limit(r3_young, q, sp.oo) == 2
 
     # 8. Verify radial and 1D shear exact vanishing of Q(a, b)
     r_sym = sp.sqrt(x**2 + y**2)
@@ -222,6 +241,9 @@ def verify_symbolic_25d_identities() -> dict:
         "shear_1d_Q_residual": "0",
         "linf_gronwall_coeff_drop_diss": "1/(2*nu)",
         "linf_gronwall_coeff_keep_half_diss": "1/nu",
+        "lp_lq_mu_exp": str(mu_exp_1a3),
+        "lp_lq_nu_exp": str(nu_exp_1a3),
+        "lp_lq_scaling_lambda_exp": int(rhs_lambda_exp_1a3),
         "naive_full_hessian_coeff_drop_diss": "2/nu",
         "traceless_improvement_factor": 4,
         "ladyzhenskaya_C_L_4th": "1/2",

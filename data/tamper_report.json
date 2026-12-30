@@ -1,6 +1,6 @@
 {
   "all_rejected": true,
-  "rejected": 37,
+  "rejected": 39,
   "tests": [
     {
       "name": "T01_guard_exit2_-O_{}",
@@ -119,7 +119,7 @@
       "rejected": true
     },
     {
-      "name": "T30_t4_poincare_tighter_at_t5",
+      "name": "T30_t4_poincare_uniform_tighter_at_t5",
       "rejected": true
     },
     {
@@ -149,7 +149,15 @@
     {
       "name": "T37_t1_rahman_yamazaki_scaling_violation",
       "rejected": true
+    },
+    {
+      "name": "T38_t4_reversed_exp_bound_k2_violation",
+      "rejected": true
+    },
+    {
+      "name": "T39_t1a3_wrong_young_scaling_exp",
+      "rejected": true
     }
   ],
-  "total": 37
+  "total": 39
 }

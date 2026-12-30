@@ -5,42 +5,55 @@
     "exact_exp_solution_residual": "0",
     "helicity_bound_table": [
       {
-        "beltrami_exact_and_poincare_bound": "0.095162581964040431859",
+        "beltrami_k1_exact_drift": "0.095162581964040431859",
+        "beltrami_k2_exact_drift": "0.16483997698218035707",
         "eta_k1sq_t": 0.05,
-        "poincare_tighter_factor": "3.32302633546",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "0.316227766017",
         "universal_R3_sqrt_bound": "0.31622776601683794198"
       },
       {
-        "beltrami_exact_and_poincare_bound": "0.39346934028736657640",
+        "beltrami_k1_exact_drift": "0.39346934028736657640",
+        "beltrami_k2_exact_drift": "0.43233235838169365405",
         "eta_k1sq_t": 0.25,
-        "poincare_tighter_factor": "1.79710770011",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "0.707106781187",
         "universal_R3_sqrt_bound": "0.70710678118654752440"
       },
       {
-        "beltrami_exact_and_poincare_bound": "0.63212055882855767840",
+        "beltrami_k1_exact_drift": "0.63212055882855767840",
+        "beltrami_k2_exact_drift": "0.49084218055563290985",
         "eta_k1sq_t": 0.5,
-        "poincare_tighter_factor": "1.58197670687",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "1.00000000000",
         "universal_R3_sqrt_bound": "1.0000000000000000000"
       },
       {
-        "beltrami_exact_and_poincare_bound": "0.86466471676338730811",
+        "beltrami_k1_exact_drift": "0.86466471676338730811",
+        "beltrami_k2_exact_drift": "0.49983226868604874408",
         "eta_k1sq_t": 1.0,
-        "poincare_tighter_factor": "1.63556293550",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "1.41421356237",
         "universal_R3_sqrt_bound": "1.4142135623730950488"
       },
       {
-        "beltrami_exact_and_poincare_bound": "0.98168436111126581971",
+        "beltrami_k1_exact_drift": "0.98168436111126581971",
+        "beltrami_k2_exact_drift": "0.49999994373241264037",
         "eta_k1sq_t": 2.0,
-        "poincare_tighter_factor": "2.03731472073",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "2.00000000000",
         "universal_R3_sqrt_bound": "2.0000000000000000000"
       },
       {
-        "beltrami_exact_and_poincare_bound": "0.99995460007023751515",
+        "beltrami_k1_exact_drift": "0.99995460007023751515",
+        "beltrami_k2_exact_drift": "0.49999999999999999788",
         "eta_k1sq_t": 5.0,
-        "poincare_tighter_factor": "3.16242123387",
+        "poincare_uniform_bound": "1",
+        "poincare_uniform_tighter_factor": "3.16227766017",
         "universal_R3_sqrt_bound": "3.1622776601683793320"
       }
     ],
+    "k2_counterexample_small_t_ratio_limit": 2,
     "nonlinear_hall_zero": true
   },
   "checked_exact": true,

@@ -50,7 +50,7 @@ def main() -> None:
         "T1_snap_na_35": rel_err(snap_cpp["na_35"], snap_py["na_35"]),
         "T1_snap_nb_35": rel_err(snap_cpp["nb_35"], snap_py["nb_35"]),
         "T2_vortex_ring_Hm_over_E0": rel_err(cpp["axisym_vortex_ring_Hm_over_E0"], float(t2["vortex_ring_check"]["H_m_over_E_0_arb"])),
-        "T4_beltrami_t5": rel_err(cpp["beltrami_exact_t5"], float(t4["beltrami_abc"]["helicity_bound_table"][-1]["beltrami_exact_and_poincare_bound"])),
+        "T4_beltrami_t5": rel_err(cpp["beltrami_exact_t5"], float(t4["beltrami_abc"]["helicity_bound_table"][-1]["beltrami_k1_exact_drift"])),
         "T4_rk4_imag_limit": rel_err(cpp["rk4_imag_stability_limit"], float(t4["whistler_dispersion"]["rk4_imag_stability_limit_arb"])),
         "T4_whistler_vg_err": cpp["whistler_vg_err"],
     }

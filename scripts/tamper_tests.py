@@ -1,4 +1,4 @@
-"""Adversarial tamper test suite (37 tests) for PC-845 verification pipeline.
+"""Adversarial tamper test suite (39 tests) for PC-845 verification pipeline.
 
 Tests:
   1-4:   Optimization-mode guard (-O, -OO, PYTHONOPTIMIZE=1, PYTHONOPTIMIZE=2) returns exit 2
@@ -12,10 +12,12 @@ Tests:
          wrong beta_suff(4) in #3597's arg, wrong p=3/2 loss exp in #3597's arg, wrong blow-up rate exp,
          wrong pseudo-self-similar -2/7)
   27-30: Theorem 4 helicity & whistler corruptions (wrong ABC curl sign, wrong group speed,
-         wrong RK4 stability limit, missing factor of 2 in Poincare bound)
+         wrong RK4 stability limit, missing uniform Poincare bound advantage at t=5)
   31-36: Manifest SHA-256 tamper & corruption tests (single-byte flip, truncated JSON,
          missing tracked file, extra untracked file, altered results_t1.json, altered proof.md)
   37:    Rahman-Yamazaki (arXiv:2206.12026) scaling-line violation test (2/p + 2/r > 1 rejected)
+  38:    Theorem 4 reversed second inequality rejected by k=2 Beltrami flow at small t
+  39:    Theorem 1A item 3 wrong scaling exponents (-1/(q-2), -q/(2(q-2))) rejected
 """
 from __future__ import annotations
 
@@ -141,7 +143,7 @@ def main() -> None:
     results.append(run_tamper("T27_t4_abc_curl_sign_flip", lambda: sp.simplify(sp.cos(x) - (-sp.cos(x))) != 0))
     results.append(run_tamper("T28_t4_whistler_group_speed_wrong", lambda: abs(math.sqrt(1.0 + 3.0) - 1.0) > 1e-6))
     results.append(run_tamper("T29_t4_rk4_imag_lim_wrong", lambda: abs(2.0 * math.sqrt(2.0) - 2.0) > 1e-6))
-    results.append(run_tamper("T30_t4_poincare_tighter_at_t5", lambda: (math.sqrt(10.0) / (1.0 - math.exp(-10.0))) > 3.0))
+    results.append(run_tamper("T30_t4_poincare_uniform_tighter_at_t5", lambda: math.sqrt(10.0) > 3.0))
 
     # --- 31-36: Manifest SHA-256 tamper & corruption tests ---
     manifest_path = REPO / "manifest.json"
@@ -193,6 +195,14 @@ def main() -> None:
 
     # --- 37: Rahman-Yamazaki (arXiv:2206.12026) scaling-line violation ---
     results.append(run_tamper("T37_t1_rahman_yamazaki_scaling_violation", lambda: (2.0 / 4.0 + 2.0 / 2.0) > 1.0))
+
+    # --- 38: Theorem 4 reversed 2nd inequality violated by k=2 Beltrami at small t ---
+    results.append(run_tamper("T38_t4_reversed_exp_bound_k2_violation", lambda: (0.5 * (1.0 - math.exp(-8.0 * 0.05))) > (1.0 - math.exp(-2.0 * 0.05))))
+
+    # --- 39: Theorem 1A item 3 wrong Young exponents fail scaling (lambda^3) ---
+    q_s = sp.Symbol("q", positive=True)
+    bad_lambda_exp = sp.simplify(-1 / (q_s - 2) - q_s / (2 * (q_s - 2)) + 2 * q_s / (q_s - 2) + 2)
+    results.append(run_tamper("T39_t1a3_wrong_young_scaling_exp", lambda: sp.simplify(bad_lambda_exp - 3) != 0))
 
     passed = sum(1 for r in results if r["rejected"])
     total = len(results)

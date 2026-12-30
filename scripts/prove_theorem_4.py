@@ -65,21 +65,39 @@ def main() -> None:
     )
     B2_int_k1 = sp.simplify(B2_int.subs(k1, 1))
     assert sp.simplify(B2_int_k1 - 8 * sp.pi**3 * (A_c**2 + B_c**2 + C_c**2)) == 0
-    # Verify exact helicity-energy bound ratio == 1 on ABC flow vs Cauchy-Schwarz sqrt(2*eta*t) bound!
+    # Verify exact helicity-energy bound ratio:
+    # Valid chain on mean-free T^3 (fundamental wavenumber k1):
+    #   |H_m(t) - H_m(0)| <= k1^(-1) (||B_0||_2^2 - ||B(t)||_2^2) <= k1^(-1) ||B_0||_2^2.
+    # The FIRST inequality is attained with exact equality by the k1 ABC Beltrami mode:
+    #   |H_m(t) - H_m(0)| = k1^(-1) ||B_0||_2^2 * (1 - exp(-2*eta*k1^2*t)).
+    # NOTE: k1^(-1) ||B_0||_2^2 * (1 - exp(-2*eta*k1^2*t)) is NOT an upper bound for higher modes
+    # (since ||B(t)||_2^2 <= exp(-2*eta*k1^2*t)||B_0||_2^2 reverses the subtraction).
+    # Counterexample at k=2 on (2*pi*Z)^3 (k1=1): B(t) = exp(-4*eta*t) B_0 with curl B_0 = 2*B_0 gives
+    #   |H_m(t)-H_m(0)| / (k1^(-1)||B_0||_2^2) = (1/2)*(1 - exp(-8*eta*t)) > (1 - exp(-2*eta*t)) at small t!
     t_vals = [0.05, 0.25, 0.5, 1.0, 2.0, 5.0]
     helicity_table = []
     eta_f = flint.arb(1)
     k1_f = flint.arb(1)
     for tv in t_vals:
         t_a = flint.arb(tv)
-        beltrami_ratio = flint.arb(1) - (-2 * eta_f * k1_f**2 * t_a).exp()  # |Hm(t)-Hm(0)| / (E0/k1)
-        cs_sqrt_bound = (2 * eta_f * t_a).sqrt()  # sqrt(2*eta*t) * E0 (weaker when t > 1/2!)
+        beltrami_k1_drift = flint.arb(1) - (-2 * eta_f * k1_f**2 * t_a).exp()
+        k2_mode_drift = flint.arb("0.5") * (flint.arb(1) - (-8 * eta_f * k1_f**2 * t_a).exp())
+        cs_sqrt_bound = (2 * eta_f * t_a).sqrt()  # universal R^3 bound sqrt(2*eta*t) * E0 (weaker when eta*k1^2*t > 1/2)
         helicity_table.append({
             "eta_k1sq_t": tv,
-            "beltrami_exact_and_poincare_bound": beltrami_ratio.str(20, radius=False),
+            "poincare_uniform_bound": "1",
+            "beltrami_k1_exact_drift": beltrami_k1_drift.str(20, radius=False),
+            "beltrami_k2_exact_drift": k2_mode_drift.str(20, radius=False),
             "universal_R3_sqrt_bound": cs_sqrt_bound.str(20, radius=False),
-            "poincare_tighter_factor": (cs_sqrt_bound / beltrami_ratio).str(12, radius=False),
+            "poincare_uniform_tighter_factor": cs_sqrt_bound.str(12, radius=False),
         })
+    # Verify k=2 counterexample strictly exceeds 1 - exp(-2*eta*k1^2*t) at small t = 0.05 (limit ratio = 2 as t -> 0+)
+    t_small = flint.arb("0.05")
+    k2_small = flint.arb("0.5") * (flint.arb(1) - (-8 * t_small).exp())
+    k1_small = flint.arb(1) - (-2 * t_small).exp()
+    assert k2_small > k1_small
+    k2_small_ratio = sp.limit((sp.Rational(1, 2) * (1 - sp.exp(-8 * t))) / (1 - sp.exp(-2 * t)), t, 0)
+    assert k2_small_ratio == 2
 
     # 2. Exact linearized 3D resistive whistler-wave dispersion around uniform B_* e_z!
     # b_t + curl((curl b) x B_*) = eta Delta b, div b = 0
@@ -204,6 +222,7 @@ def main() -> None:
             "curl_B_equals_k1_B": True,
             "nonlinear_hall_zero": True,
             "exact_exp_solution_residual": "0",
+            "k2_counterexample_small_t_ratio_limit": int(k2_small_ratio),
             "helicity_bound_table": helicity_table,
         },
         "whistler_dispersion": {
@@ -226,7 +245,8 @@ def main() -> None:
     print("THEOREM 4 PASS:", json.dumps({
         "abc_exact": True,
         "rk4_safety_vs_2607": safety_factor.str(8, radius=False),
-        "poincare_gain_t5": helicity_table[-1]["poincare_tighter_factor"],
+        "poincare_uniform_gain_t5": helicity_table[-1]["poincare_uniform_tighter_factor"],
+        "k2_small_t_ratio": int(k2_small_ratio),
     }))
 
 
