@@ -1,0 +1,97 @@
+{
+  "beltrami_abc": {
+    "curl_B_equals_k1_B": true,
+    "div_B_residual": "0",
+    "exact_exp_solution_residual": "0",
+    "helicity_bound_table": [
+      {
+        "beltrami_exact_and_poincare_bound": "0.095162581964040431859",
+        "eta_k1sq_t": 0.05,
+        "poincare_tighter_factor": "3.32302633546",
+        "universal_R3_sqrt_bound": "0.31622776601683794198"
+      },
+      {
+        "beltrami_exact_and_poincare_bound": "0.39346934028736657640",
+        "eta_k1sq_t": 0.25,
+        "poincare_tighter_factor": "1.79710770011",
+        "universal_R3_sqrt_bound": "0.70710678118654752440"
+      },
+      {
+        "beltrami_exact_and_poincare_bound": "0.63212055882855767840",
+        "eta_k1sq_t": 0.5,
+        "poincare_tighter_factor": "1.58197670687",
+        "universal_R3_sqrt_bound": "1.0000000000000000000"
+      },
+      {
+        "beltrami_exact_and_poincare_bound": "0.86466471676338730811",
+        "eta_k1sq_t": 1.0,
+        "poincare_tighter_factor": "1.63556293550",
+        "universal_R3_sqrt_bound": "1.4142135623730950488"
+      },
+      {
+        "beltrami_exact_and_poincare_bound": "0.98168436111126581971",
+        "eta_k1sq_t": 2.0,
+        "poincare_tighter_factor": "2.03731472073",
+        "universal_R3_sqrt_bound": "2.0000000000000000000"
+      },
+      {
+        "beltrami_exact_and_poincare_bound": "0.99995460007023751515",
+        "eta_k1sq_t": 5.0,
+        "poincare_tighter_factor": "3.16242123387",
+        "universal_R3_sqrt_bound": "3.1622776601683793320"
+      }
+    ],
+    "nonlinear_hall_zero": true
+  },
+  "checked_exact": true,
+  "shear_linear_25d": {
+    "energy_sym_part": "diag(-2*|k|^alpha, -2*|k|^beta)",
+    "sample_k_4_4": [
+      {
+        "alpha": 0.4,
+        "beta": 1.6,
+        "decay_max": 9.000000000000004,
+        "decay_min": 9.000000000000002,
+        "k_mag": 5.656854,
+        "underdamped": true,
+        "whistler_freq": 21.517434791350016
+      },
+      {
+        "alpha": 1.0,
+        "beta": 1.0,
+        "decay_max": 5.65685424949238,
+        "decay_min": 5.65685424949238,
+        "k_mag": 5.656854,
+        "underdamped": true,
+        "whistler_freq": 22.627416997969522
+      },
+      {
+        "alpha": 1.6,
+        "beta": 0.4,
+        "decay_max": 9.000000000000007,
+        "decay_min": 9.0,
+        "k_mag": 5.656854,
+        "underdamped": true,
+        "whistler_freq": 21.517434791350016
+      },
+      {
+        "alpha": 2.0,
+        "beta": 2.0,
+        "decay_max": 32.00000000000001,
+        "decay_min": 32.0,
+        "k_mag": 5.656854,
+        "underdamped": true,
+        "whistler_freq": 22.627416997969522
+      }
+    ]
+  },
+  "theorem": "Theorem 4 \u2014 3D helicity-energy decay bound (Beltrami sharp), linearized resistive whistler dispersion/CFL, and 2.5D shear energy spectrum",
+  "whistler_dispersion": {
+    "eigenvalues": "-eta*k^2 +/- i*B_star*k^2*cos(theta)",
+    "group_velocity_sq": "B_star^2 * k^2 * (1 + 3*cos(theta)^2)",
+    "max_group_speed_ratio_to_phase": 2,
+    "paper_2607_cfl_safety_factor": "15.7134840264",
+    "rk4_imag_stability_limit_arb": "2.828427124746190097603377",
+    "skew_hermitian_verified": true
+  }
+}

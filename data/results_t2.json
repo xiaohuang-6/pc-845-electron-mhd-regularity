@@ -1,0 +1,41 @@
+{
+  "checked_exact": true,
+  "symbolic": {
+    "Gamma_hall_equation": "Gamma_t - r*{psi, Delta_* psi / r^2} - (2/r^2)*Gamma*Gamma_z = eta * Delta_* Gamma",
+    "J_cyl_residual": "0",
+    "burgers_h21_obstruction": "-2*(r*(Derivative(Gamma(r, z), (r, 2)) + Derivative(Gamma(r, z), (z, 2))) - Derivative(Gamma(r, z), r))*Gamma(r, z)*Derivative(Gamma(r, z), z)/r**4",
+    "div_B_residual": "0",
+    "energy_hall_div_residual": "0",
+    "geom_curvature_remainder_terms": "-(-pr + prr*r + pzz*r)*(2*gr*prz*r - 2*gr*pz + 2*grr*pz*r - 2*grz*pr*r + gz*pr - gz*prr*r + gz*pzz*r)/r**5",
+    "helicity_density": "H_m = 4*pi * int (psi*Gamma/r) dr dz",
+    "helicity_factor2_verified": true,
+    "helicity_hall_div_sign": "-div",
+    "leading_25d_traceless_term": "+2*(Delta_* psi / r^2) * Q_rz(psi, Gamma)",
+    "min_r_inv_power_in_curvature_rem": 3,
+    "psi_hall_equation": "psi_t + (1/r){psi, Gamma} = eta * Delta_* psi",
+    "psi_max_principle_at_extremum": "psi_t = eta*(psi_rr + psi_zz)",
+    "purely_toroidal_burgers_residual": "0",
+    "thin_torus_25d_limit_residual": "0",
+    "third_deriv_cancellation_coeffs": {
+      "Derivative(Gamma(r, z), (r, 2), z)": "0",
+      "Derivative(Gamma(r, z), (r, 3))": "0",
+      "Derivative(Gamma(r, z), (z, 3))": "0",
+      "Derivative(Gamma(r, z), r, (z, 2))": "0",
+      "Derivative(psi(r, z), (r, 2), z)": "0",
+      "Derivative(psi(r, z), (r, 3))": "0",
+      "Derivative(psi(r, z), (z, 3))": "0",
+      "Derivative(psi(r, z), r, (z, 2))": "0"
+    },
+    "weighted_dissipation_identity_residual": "0"
+  },
+  "theorem": "Theorem 2 \u2014 Exact 3D axisymmetric resistive E-MHD (psi, Gamma) reduction, helicity factor-of-2 check, psi L^infty max principle, and weighted H^2 x H^1 commutator with Burgers obstruction",
+  "vortex_ring_check": {
+    "D_0_over_eta_exact": "5*sqrt(2)*pi**(3/2)",
+    "E_0_exact": "3*sqrt(2)*pi**(3/2)/8",
+    "H_m_exact": "sqrt(2)*pi**(3/2)/4",
+    "H_m_over_E_0_arb": "0.6666666666666666666666667",
+    "H_m_over_E_0_exact": "2/3",
+    "JB_integral_exact": "5*sqrt(2)*pi**(3/2)/4",
+    "dHm_dt_equals_neg2_eta_JB": true
+  }
+}

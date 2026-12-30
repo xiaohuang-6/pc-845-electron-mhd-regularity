@@ -1,0 +1,6 @@
+# License
+
+- **Code** (`scripts/`, `verify.sh`): Apache License 2.0 (see standard terms at https://www.apache.org/licenses/LICENSE-2.0).
+- **Text and data** (`README.md`, `proof.md`, `log.md`, `data/`, `trace/`): Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+
+No third-party PDFs, `.tex` sources, or copyrighted official benchmark files are redistributed in this repository.

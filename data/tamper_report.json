@@ -1,0 +1,151 @@
+{
+  "all_rejected": true,
+  "rejected": 36,
+  "tests": [
+    {
+      "name": "T01_guard_exit2_-O_{}",
+      "rejected": true
+    },
+    {
+      "name": "T02_guard_exit2_-OO_{}",
+      "rejected": true
+    },
+    {
+      "name": "T03_guard_exit2_scripts/_guard.py_{'PYTHONOPTIMIZE': '1'}",
+      "rejected": true
+    },
+    {
+      "name": "T04_guard_exit2_scripts/_guard.py_{'PYTHONOPTIMIZE': '2'}",
+      "rejected": true
+    },
+    {
+      "name": "T05_t1_sign_flip_Q",
+      "rejected": true
+    },
+    {
+      "name": "T06_t1_dropped_factor2_Q",
+      "rejected": true
+    },
+    {
+      "name": "T07_t1_wrong_traceless_factor",
+      "rejected": true
+    },
+    {
+      "name": "T08_t1_broken_div_curl_sign",
+      "rejected": true
+    },
+    {
+      "name": "T09_t1_too_tight_young_coeff",
+      "rejected": true
+    },
+    {
+      "name": "T10_t1_too_large_elem_thresh",
+      "rejected": true
+    },
+    {
+      "name": "T11_t1_wrong_bmo_osc",
+      "rejected": true
+    },
+    {
+      "name": "T12_t1_base_energy_sign_flip",
+      "rejected": true
+    },
+    {
+      "name": "T13_t1_reflection_breaks_sign",
+      "rejected": true
+    },
+    {
+      "name": "T14_t1_riesz_ratio_grows",
+      "rejected": true
+    },
+    {
+      "name": "T15_t2_helicity_factor2_missing",
+      "rejected": true
+    },
+    {
+      "name": "T16_t2_burgers_sign_flip",
+      "rejected": true
+    },
+    {
+      "name": "T17_t2_psi_pb_sign_flip",
+      "rejected": true
+    },
+    {
+      "name": "T18_t2_dropped_flux_leaves_3rd_deriv",
+      "rejected": true
+    },
+    {
+      "name": "T19_t2_wrong_thin_torus_power",
+      "rejected": true
+    },
+    {
+      "name": "T20_t2_wrong_gs_sign",
+      "rejected": true
+    },
+    {
+      "name": "T21_t3_wrong_L2_crit_alpha_3d",
+      "rejected": true
+    },
+    {
+      "name": "T22_t3_wrong_chae_lee_printed_exp",
+      "rejected": true
+    },
+    {
+      "name": "T23_t3_beta_min_4_not_4",
+      "rejected": true
+    },
+    {
+      "name": "T24_t3_p1p5_obstruction_not_0",
+      "rejected": true
+    },
+    {
+      "name": "T25_t3_wrong_blowup_exp_s2_3d",
+      "rejected": true
+    },
+    {
+      "name": "T26_t3_wrong_pseudo_ss_exp",
+      "rejected": true
+    },
+    {
+      "name": "T27_t4_abc_curl_sign_flip",
+      "rejected": true
+    },
+    {
+      "name": "T28_t4_whistler_group_speed_wrong",
+      "rejected": true
+    },
+    {
+      "name": "T29_t4_rk4_imag_lim_wrong",
+      "rejected": true
+    },
+    {
+      "name": "T30_t4_poincare_tighter_at_t5",
+      "rejected": true
+    },
+    {
+      "name": "T31_manifest_single_byte_flip_results_t1",
+      "rejected": true
+    },
+    {
+      "name": "T32_manifest_truncated_manifest_json",
+      "rejected": true
+    },
+    {
+      "name": "T33_manifest_missing_results_t2",
+      "rejected": true
+    },
+    {
+      "name": "T34_manifest_extra_rogue_json",
+      "rejected": true
+    },
+    {
+      "name": "T35_manifest_altered_proof_md",
+      "rejected": true
+    },
+    {
+      "name": "T36_manifest_altered_guard_py",
+      "rejected": true
+    }
+  ],
+  "total": 36
+}

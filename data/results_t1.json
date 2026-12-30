@@ -1,0 +1,70 @@
+{
+  "checked_exact": true,
+  "numerical_arb": {
+    "arb_dps": 80,
+    "bmo_log_ball_mean_osc_arb": "0.7357588823428846431910475",
+    "bmo_log_ball_mean_osc_exact": "2/e",
+    "elementary_J0_L2_sq_threshold_over_munu": "8",
+    "elementary_J0_L2_threshold_over_sqrt_munu": "2.828427124746190097603377",
+    "gaussian_Q_nonzero_L2_sq": "21*pi/8",
+    "gaussian_aniso_Da_tr_identity_verified": true,
+    "gaussian_ladyzhenskaya_bound_exact": "0.5",
+    "gaussian_ladyzhenskaya_ratio_exact": "0.1591549430918953357688838",
+    "mpmath_dps": 50,
+    "periodic_witness_I_neg2QLa": "-2*pi**2",
+    "periodic_witness_La_L2_sq": "12*pi**2",
+    "periodic_witness_Lb_L2_sq": "54*pi**2",
+    "periodic_witness_ratio_vs_1": 0.019641855032959652,
+    "riesz_gap_max_lap_psi": "17.99513308484553309677456",
+    "riesz_gap_table": [
+      {
+        "Delta_a_N_Linf_exact": "17.99513308484553309677456",
+        "N": 1,
+        "a_N_xx_at_0": 2,
+        "ratio_D2_over_Lap": 0.11114116192251365
+      },
+      {
+        "Delta_a_N_Linf_exact": "17.99513308484553309677456",
+        "N": 4,
+        "a_N_xx_at_0": 8,
+        "ratio_D2_over_Lap": 0.4445646476900546
+      },
+      {
+        "Delta_a_N_Linf_exact": "17.99513308484553309677456",
+        "N": 16,
+        "a_N_xx_at_0": 32,
+        "ratio_D2_over_Lap": 1.7782585907602184
+      },
+      {
+        "Delta_a_N_Linf_exact": "17.99513308484553309677456",
+        "N": 64,
+        "a_N_xx_at_0": 128,
+        "ratio_D2_over_Lap": 7.113034363040874
+      }
+    ],
+    "weinstein_C_L_4th": "0.170928003210544179",
+    "weinstein_Q_L2_sq": "11.700832879539684",
+    "weinstein_pohozaev_L4_err": 7.813230682822689e-06,
+    "weinstein_pohozaev_grad_err": 5.43237582276285e-06,
+    "weinstein_q0": "2.2062008628646312",
+    "weinstein_threshold_over_sqrt_munu_remark": "4.83752682256950054"
+  },
+  "symbolic": {
+    "base_energy_div_residual": "0",
+    "bilinear_coeff_1b": "sqrt(2)/2",
+    "div_curl_residual": "0",
+    "h21_cancellation_residual": "0",
+    "hall_3d_to_25d_residual": "0",
+    "ladyzhenskaya_C_L_4th": "1/2",
+    "linf_gronwall_coeff_drop_diss": "1/(2*nu)",
+    "linf_gronwall_coeff_keep_half_diss": "1/nu",
+    "naive_full_hessian_coeff_drop_diss": "2/nu",
+    "radial_Q_residual": "0",
+    "shear_1d_Q_residual": "0",
+    "so2_invariance_residual": "0",
+    "threshold_J0_L2_squared_factor": 8,
+    "threshold_factor_elementary": "2*sqrt(2)",
+    "traceless_improvement_factor": 4
+  },
+  "theorem": "Theorem 1 \u2014 2.5D resistive E-MHD traceless-Hessian div-curl cancellation, J^3 in L^2_t BMO / L^2_t L^infty criterion, and sharp 2*sqrt(2)*sqrt(mu*nu) threshold"
+}

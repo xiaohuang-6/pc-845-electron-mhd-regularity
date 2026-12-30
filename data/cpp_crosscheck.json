@@ -1,0 +1,27 @@
+{
+  "compiler": "g++ -std=c++17 -O2 -Wall -Wextra -Werror",
+  "elementary_J0_threshold": 2.82842712474619,
+  "bmo_log_mean_osc": 0.7357588823428847,
+  "riesz_gap_max_lap": 17.99513308455814,
+  "weinstein_q0": 2.206200862864631,
+  "weinstein_Q_L2_sq": 11.70083287953967,
+  "weinstein_pohozaev_grad_err": 5.43237582563142e-06,
+  "weinstein_threshold": 4.837526822569497,
+  "snap_N16": {
+    "I_neg2QLa": 11.84352528130721,
+    "La_L2sq": 67.90287827949476,
+    "Lb_L2sq": 118.4352528130723,
+    "Da_tr_L2sq": 33.9514391397474,
+    "Db_tr_L2sq": 59.21762640653617,
+    "E_mag": 24.8714030907452,
+    "na_00": 0.5,
+    "nb_00": 0,
+    "na_35": 0.6609387216798838,
+    "nb_35": -0.5492659271696446
+  },
+  "axisym_vortex_ring_Hm_over_E0": 0.6666666666666684,
+  "beltrami_exact_t5": 0.9999546000702375,
+  "rk4_imag_stability_limit": 2.82842712474619,
+  "whistler_vg_err": 1.790399404480672e-16,
+  "rk4_lim_err": 1.570092458683775e-16
+}

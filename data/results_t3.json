@@ -1,0 +1,212 @@
+{
+  "arb_checks": {
+    "alpha_L2_crit_2d": "1.500000000000000000000000",
+    "alpha_L2_crit_3d": "1.750000000000000000000000",
+    "neg_2_over_7": "-0.2857142857142857142857143",
+    "neg_3_over_7": "-0.4285714285714285714285714"
+  },
+  "blowup_lower_bounds": [
+    {
+      "L2_interp_rate_exp": "-1/20",
+      "L2_interp_rate_float": -0.05,
+      "dim": 3,
+      "in_scale_invariant_window": true,
+      "s": "7/4",
+      "scale_inv_eta_exp": "7/8",
+      "scale_inv_rate_exp": "-1/8"
+    },
+    {
+      "L2_interp_rate_exp": "-1/10",
+      "L2_interp_rate_float": -0.1,
+      "dim": 3,
+      "in_scale_invariant_window": true,
+      "s": "2",
+      "scale_inv_eta_exp": "3/4",
+      "scale_inv_rate_exp": "-1/4"
+    },
+    {
+      "L2_interp_rate_exp": "-3/20",
+      "L2_interp_rate_float": -0.15,
+      "dim": 3,
+      "in_scale_invariant_window": true,
+      "s": "9/4",
+      "scale_inv_eta_exp": "5/8",
+      "scale_inv_rate_exp": "-3/8"
+    },
+    {
+      "L2_interp_rate_exp": "-3/10",
+      "L2_interp_rate_float": -0.3,
+      "dim": 3,
+      "in_scale_invariant_window": false,
+      "s": "3"
+    },
+    {
+      "L2_interp_rate_exp": "-1/2",
+      "L2_interp_rate_float": -0.5,
+      "dim": 3,
+      "in_scale_invariant_window": false,
+      "s": "4"
+    },
+    {
+      "L2_interp_rate_exp": "-1/16",
+      "L2_interp_rate_float": -0.0625,
+      "dim": 2,
+      "in_scale_invariant_window": true,
+      "s": "5/4",
+      "scale_inv_eta_exp": "7/8",
+      "scale_inv_rate_exp": "-1/8"
+    },
+    {
+      "L2_interp_rate_exp": "-1/8",
+      "L2_interp_rate_float": -0.125,
+      "dim": 2,
+      "in_scale_invariant_window": true,
+      "s": "3/2",
+      "scale_inv_eta_exp": "3/4",
+      "scale_inv_rate_exp": "-1/4"
+    },
+    {
+      "L2_interp_rate_exp": "-3/16",
+      "L2_interp_rate_float": -0.1875,
+      "dim": 2,
+      "in_scale_invariant_window": true,
+      "s": "7/4",
+      "scale_inv_eta_exp": "5/8",
+      "scale_inv_rate_exp": "-3/8"
+    },
+    {
+      "L2_interp_rate_exp": "-1/4",
+      "L2_interp_rate_float": -0.25,
+      "dim": 2,
+      "in_scale_invariant_window": false,
+      "s": "2"
+    },
+    {
+      "L2_interp_rate_exp": "-1/2",
+      "L2_interp_rate_float": -0.5,
+      "dim": 2,
+      "in_scale_invariant_window": false,
+      "s": "3"
+    }
+  ],
+  "checked_exact": true,
+  "moving_radius_optimality": [
+    {
+      "beta_min": 4,
+      "k2_high_tail_converges": false,
+      "k2_high_tail_exp": "1/2",
+      "m": 3,
+      "p_gt_1_obstruction_M_exp_at_p_1p5": "8",
+      "r_deriv_bounds": [
+        3,
+        9
+      ]
+    },
+    {
+      "beta_min": 5,
+      "k2_high_tail_converges": true,
+      "k2_high_tail_exp": "-1/2",
+      "m": 4,
+      "p_gt_1_obstruction_M_exp_at_p_1p5": "10",
+      "r_deriv_bounds": [
+        5,
+        13
+      ]
+    },
+    {
+      "beta_min": 6,
+      "k2_high_tail_converges": true,
+      "k2_high_tail_exp": "-3/2",
+      "m": 5,
+      "p_gt_1_obstruction_M_exp_at_p_1p5": "12",
+      "r_deriv_bounds": [
+        7,
+        17
+      ]
+    },
+    {
+      "beta_min": 7,
+      "k2_high_tail_converges": true,
+      "k2_high_tail_exp": "-5/2",
+      "m": 6,
+      "p_gt_1_obstruction_M_exp_at_p_1p5": "14",
+      "r_deriv_bounds": [
+        9,
+        21
+      ]
+    }
+  ],
+  "norm_gap_3d_verified": true,
+  "p_gt_1_obstruction": {
+    "A_exponent_exact": "4*p - 4",
+    "M_exponent_general": "4*(m + 1)*(p - 1)",
+    "M_exponent_m4_p1": 0,
+    "M_exponent_m4_p1p5": 10,
+    "optimized_cutoff_still_gives_A_exp": "4*p - 4",
+    "optimized_cutoff_still_gives_dp_exp": "p",
+    "young_r_exponent_exact": "2"
+  },
+  "scaling_atlas": [
+    {
+      "L2_crit_alpha": "7/4",
+      "LPS_r_at_sinf": "2",
+      "LPS_s_at_rinf": "3",
+      "alpha": 1.0,
+      "dim": 3,
+      "energy_supercritical_gap": "3/2",
+      "model": "3D resistive E-MHD (alpha=1)",
+      "s_crit_H": "3/2"
+    },
+    {
+      "L2_crit_alpha": "3/2",
+      "LPS_r_at_sinf": "2",
+      "LPS_s_at_rinf": "2",
+      "alpha": 1.0,
+      "dim": 2,
+      "energy_supercritical_gap": "1",
+      "model": "2.5D resistive E-MHD (alpha=1)",
+      "s_crit_H": "1 (b), 2 (a)"
+    },
+    {
+      "L2_crit_alpha": "5/4",
+      "LPS_r_at_sinf": "2",
+      "LPS_s_at_rinf": "3",
+      "alpha": 1.0,
+      "dim": 3,
+      "energy_supercritical_gap": "1/2",
+      "model": "3D Navier-Stokes (comparison)",
+      "s_crit_H": "1/2"
+    },
+    {
+      "L2_crit_alpha": "7/4",
+      "LPS_r_at_sinf": "7/5",
+      "LPS_s_at_rinf": "6/5",
+      "alpha": 1.75,
+      "dim": 3,
+      "energy_supercritical_gap": "0",
+      "model": "3D hyper-resistive E-MHD L2-crit (Dai 2024)",
+      "s_crit_H": "0"
+    },
+    {
+      "L2_crit_alpha": "7/4",
+      "LPS_r_at_sinf": "3",
+      "LPS_s_at_rinf": "6",
+      "alpha": 0.75,
+      "dim": 3,
+      "energy_supercritical_gap": "2",
+      "model": "3D generalized EMHD (Wu 2026, s=0, kappa=1.5)",
+      "s_crit_H": "2"
+    },
+    {
+      "L2_crit_alpha": "3/2",
+      "LPS_r_at_sinf": "none (<1/2)",
+      "LPS_s_at_rinf": "none",
+      "alpha": 0.4,
+      "dim": 2,
+      "energy_supercritical_gap": "11/5",
+      "model": "2.5D fractional EMHD (Yang-Zhu 2026, alpha=0.4)",
+      "s_crit_H": "11/5 (b), 16/5 (a)"
+    }
+  ],
+  "theorem": "Theorem 3 \u2014 Unified critical scaling atlas, exact dot H^s blow-up lower bounds, optimality of #3597's moving-radius (m=4, beta=5), and p>1 obstruction"
+}
