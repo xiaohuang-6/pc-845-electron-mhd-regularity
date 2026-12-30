@@ -240,7 +240,7 @@ double whistler_vg_check() {
     return std::sqrt(vgx * vgx + vgy * vgy + vgz * vgz);
 }
 
-// T3: Check exact scaling exponents & moving-radius beta_min(4) = 5
+// T3/T1: BMO log mean oscillation constant (2/e)
 double bmo_log_osc() {
     // 2 * int_0^1 |log u + 1| du / 2 = 2/e
     return 2.0 / std::exp(1.0);

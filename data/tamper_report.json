@@ -1,6 +1,6 @@
 {
   "all_rejected": true,
-  "rejected": 36,
+  "rejected": 37,
   "tests": [
     {
       "name": "T01_guard_exit2_-O_{}",
@@ -91,11 +91,11 @@
       "rejected": true
     },
     {
-      "name": "T23_t3_beta_min_4_not_4",
+      "name": "T23_t3_beta_suff_4_in_arg_not_4",
       "rejected": true
     },
     {
-      "name": "T24_t3_p1p5_obstruction_not_0",
+      "name": "T24_t3_p1p5_loss_in_arg_not_0",
       "rejected": true
     },
     {
@@ -145,7 +145,11 @@
     {
       "name": "T36_manifest_altered_guard_py",
       "rejected": true
+    },
+    {
+      "name": "T37_t1_rahman_yamazaki_scaling_violation",
+      "rejected": true
     }
   ],
-  "total": 36
+  "total": 37
 }

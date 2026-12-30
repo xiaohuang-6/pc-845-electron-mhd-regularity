@@ -154,16 +154,16 @@ def main() -> None:
         "Independent solver reproduces monotone current decay (ratio ~ 1.0) at alpha=1.6, beta=0.4.",
     )
 
-    # AUD-09: Prior accepted submission #3597 (PCR-3597) optimal moving-radius exponent beta_min(4) = 5
-    beta4_calc = float(next(x["beta_min"] for x in t3["moving_radius_optimality"] if x["m"] == 4))
+    # AUD-09: Prior accepted submission #3597 (PCR-3597) moving-radius exponent beta_suff(4) = 5 within its specific argument
+    beta4_calc = float(next(x["beta_suff_in_arg"] for x in t3["moving_radius_sufficiency"] if x["m"] == 4))
     add_calc(
         "AUD-09",
-        "OpenRSI #3597 (PCR-3597, Yu & Qian 2026) Sec. 2",
-        "Optimality check of moving-radius threshold A(t) = K M(t)^5 at m = 4",
+        "OpenRSI #3597 (PCR-3597, Yu & Qian 2026) Sec. 2-4",
+        "Sufficiency check of moving-radius threshold A(t) = K M(t)^5 at m = 4 within #3597's interpolation/absorption step",
         beta4_calc,
         extracts["PCR-3597"]["reported_M_exponent"],
         1e-12,
-        "Exact optimality confirmed: beta_min(m) = m + 1 gives 5 at unique minimal integer order m = 4.",
+        "Confirmed within #3597's specific weighted interpolation (10) and boundary absorption step: beta_suff(m) = m + 1 gives 5 at minimal integer order m = 4 for Eq. (6) (not claimed globally optimal across alternative arguments).",
     )
 
     # AUD-10: Bae, Kang & Shin (2025) arXiv:2409.15847v1 Theorem 1.3 Eq. (1.20) vs Remark 1.3(1) equivalence
@@ -206,6 +206,21 @@ def main() -> None:
         1.0,
         1e-12,
         "Exact monotone H^2 x H^1 decay verified on the full nonlinear 2.5D E-MHD PDE.",
+    )
+
+    # AUD-13: Rahman & Yamazaki (2022) arXiv:2206.12026v1 Theorem 2.2 Eq. (13) scaling line 2/p + 2/r = 1
+    ry = extracts["2206.12026"]
+    q_sym = sp.Symbol("q", positive=True)
+    thm1a_r = 2 * q_sym / (q_sym - 2)
+    ry_sum_at_p4 = float(sp.Rational(2, 1) / sp.Float(ry["p_example"]) + sp.Rational(2, 1) / thm1a_r.subs(q_sym, ry["p_example"]))
+    add_calc(
+        "AUD-13",
+        "arXiv:2206.12026v1 Theorem 2.2 Eq. (13) (ZAMP 73(5):217)",
+        "Consistency of Rahman-Yamazaki 2/p + 2/r = 1 with Theorem 1A exponent r = 2q/(q-2) at p=q=4 (and endpoint p=inf -> r=2)",
+        ry_sum_at_p4,
+        ry["scaling_sum_limit"],
+        1e-12,
+        "Exact match: Theorem 1A's L^p_t L^q_x criterion for isotropic 2.5D E-MHD is already implied by Rahman-Yamazaki Theorem 2.2 (u = 0). Beyond Thm 2.2, Theorem 1A contributes the L^2_t BMO(R^2) endpoint for J^3, the explicit traceless-Hessian factor-of-2 constant 1/(2*nu), and anisotropic mu != nu / vertical-only mu=0 H^2 x H^1 bounds. Note: 2206.12026 is also absent from the PC-000845.json source list.",
     )
 
     # Manual-reading-only list (all 16 PDFs + 3 Crossref DOIs + 2 prior accepted submissions)

@@ -1,7 +1,9 @@
 """Theorem 3 verifier: Unified 2024-2026 critical scaling atlas, exact H^s blow-up
-rate lower bounds (n/2 < s < n/2+1), optimality of the moving-radius exponent
-beta_min(m) = m + 1 (confirming #3597's m=4, beta=5 is unique minimal integer pair),
-exact p>1 obstruction in L^p_t B^{2/p}_{infty,infty}, and 3D norm-gap verification.
+rate lower bounds (n/2 < s < n/2+1), sufficiency of the moving-radius exponent
+beta_suff(m) = m + 1 within #3597's specific interpolation/absorption argument
+(m=4, beta=5; not claimed globally optimal across other arguments),
+p>1 exponent loss in that specific estimate for L^p_t B^{2/p}_{infty,infty},
+and 3D norm-gap verification.
 """
 from __future__ import annotations
 
@@ -139,23 +141,25 @@ def main() -> None:
                 entry["scale_inv_eta_exp"] = str(blow_eta_exp.subs({n: dim, s_sob: sv}))
             blowup_table.append(entry)
 
-    # 4. Exact optimality of #3597 moving-radius H^m threshold A(t) = K M(t)^(beta_min(m))
+    # 4. Sufficiency of #3597 moving-radius H^m threshold A(t) = K M(t)^(beta_suff(m))
+    # within #3597's specific kernel bound (6), interpolation (10), and boundary absorption (12)-(13).
+    # Note: we do NOT prove these estimates are sharp or globally optimal across alternative arguments.
     # Weighted energy E_m = r^(2m-3) int w((z-x)/r) |nabla^m B|^2 dz, w(y) = (1+|y|^2)^(-m)
-    # Wait: check weight derivative 2m-3 <= r d_r E_m / E_m <= 2m-3 + 2*m = 4m - 3 (at m=4: 5 and 13!).
+    # Weight derivative bounds: 2m-3 <= r d_r E_m / E_m <= 2m-3 + 2*m = 4m - 3 (at m=4: 5 and 13).
     lo_r_deriv = 2 * m - 3
     hi_r_deriv = 4 * m - 3
     assert lo_r_deriv.subs(m, 4) == 5 and hi_r_deriv.subs(m, 4) == 13
-    # High-frequency tail exponent in Eq. (6) for k=2: k - m + 3/2 = 7/2 - m
+    # High-frequency tail exponent in #3597 Eq. (6) for k=2: k - m + 3/2 = 7/2 - m
     high_tail_exp_k2 = sp.Rational(7, 2) - m
     min_int_m = min(mv for mv in range(1, 10) if high_tail_exp_k2.subs(m, mv) < 0)
     assert min_int_m == 4
-    # Weighted interpolation (9) with n_interp = m + 1: A <= C M^(1/(m+1)) (F_m + M)^(m/(m+1))
+    # Weighted interpolation (9)-(10) with n_interp = m + 1: A <= C M^(1/(m+1)) (F_m + M)^(m/(m+1))
     # => F_m^2 >= c A^(2*(m+1)/m) M^(-2/m) - C M^2
     # => F_m^2 / A^2 >= c (A/M)^(2/m) - C (M/A)^2
-    # To absorb C M^2 (from boundary term C M A F_m): need (A/M)^(2/m) >= K_0 M^2
-    # => A >= K M^(1 + m)!
-    beta_min_sym = sp.solve(sp.Eq((sp.Symbol("beta") - 1) * 2 / m, 2), sp.Symbol("beta"))[0]
-    assert sp.simplify(beta_min_sym - (m + 1)) == 0
+    # To absorb C M^2 (from boundary term C M A F_m) in this step: need (A/M)^(2/m) >= K_0 M^2
+    # => beta_suff(m) = 1 + m is sufficient (and minimal for this specific interpolation/absorption step).
+    beta_suff_sym = sp.solve(sp.Eq((sp.Symbol("beta") - 1) * 2 / m, 2), sp.Symbol("beta"))[0]
+    assert sp.simplify(beta_suff_sym - (m + 1)) == 0
     moving_radius_table = []
     for mv in (3, 4, 5, 6):
         moving_radius_table.append({
@@ -163,23 +167,25 @@ def main() -> None:
             "k2_high_tail_exp": str(high_tail_exp_k2.subs(m, mv)),
             "k2_high_tail_converges": bool(high_tail_exp_k2.subs(m, mv) < 0),
             "r_deriv_bounds": [int(lo_r_deriv.subs(m, mv)), int(hi_r_deriv.subs(m, mv))],
-            "beta_min": int(beta_min_sym.subs(m, mv)),
-            "p_gt_1_obstruction_M_exp_at_p_1p5": str(sp.simplify(4 * (m + 1) * (sp.Rational(3, 2) - 1)).subs(m, mv)),
+            "beta_suff_in_arg": int(beta_suff_sym.subs(m, mv)),
+            "p_gt_1_loss_M_exp_at_p_1p5": str(sp.simplify(4 * (m + 1) * (sp.Rational(3, 2) - 1)).subs(m, mv)),
         })
 
-    # 5. Exact algebraic obstruction for L^p_t dot B^{2/p}_{infty,infty} (1 <= p < 2) in moving-radius method:
+    # 5. Exponent loss in this specific middle-band estimate for L^p_t dot B^{2/p}_{infty,infty} (1 <= p < 2):
+    # Note: shows this cutoff + Young estimate loses a positive power of M for p > 1,
+    # NOT that no alternative argument could remove the loss.
     # For G = ||nabla B||_inf: G^2 <= C M^(2-p) d_p^p (converges iff 1 - 2/p < 0 <=> p < 2).
     # For ||nabla^2 B||_inf: middle sum (M^(-1/2) < lambda*r < A^2) gives
     #   r^(-(2-2/p)) * d_p * A^(2*(2-2/p))
     # Young with (p/(p-1), p) puts r^(-2) on first term and d_p^p * A^(4*(p-1)) on second term!
-    # Check exponent check: (2 - 2/p) * p / (p - 1) == 2 identically!
+    # Check exponent: (2 - 2/p) * p / (p - 1) == 2 identically!
     young_r_exp = sp.simplify((2 - 2 / p) * (p / (p - 1)))
     assert young_r_exp == 2
-    A_pow_obstruction = sp.simplify(2 * (2 - 2 / p) * p)
-    assert sp.simplify(A_pow_obstruction - 4 * (p - 1)) == 0
-    M_pow_obstruction = sp.simplify(A_pow_obstruction * (m + 1))
-    assert sp.simplify(M_pow_obstruction.subs({m: 4, p: 1})) == 0
-    assert sp.simplify(M_pow_obstruction.subs({m: 4, p: sp.Rational(3, 2)})) == 10
+    A_pow_loss = sp.simplify(2 * (2 - 2 / p) * p)
+    assert sp.simplify(A_pow_loss - 4 * (p - 1)) == 0
+    M_pow_loss = sp.simplify(A_pow_loss * (m + 1))
+    assert sp.simplify(M_pow_loss.subs({m: 4, p: 1})) == 0
+    assert sp.simplify(M_pow_loss.subs({m: 4, p: sp.Rational(3, 2)})) == 10
 
     # Also check optimized cutoff Lambda_2 in place of A^2:
     # Equate A * Lambda_2^(-1/2) = (d_p * r^(2/p)) * Lambda_2^(2 - 2/p)
@@ -233,18 +239,19 @@ def main() -> None:
     }
 
     payload = {
-        "theorem": "Theorem 3 — Unified critical scaling atlas, exact dot H^s blow-up lower bounds, optimality of #3597's moving-radius (m=4, beta=5), and p>1 obstruction",
+        "theorem": "Theorem 3 — Unified critical scaling atlas, exact dot H^s blow-up lower bounds, sufficiency of #3597's moving-radius (m=4, beta=5) within its interpolation/absorption argument, and p>1 exponent loss in that estimate",
+        "sufficiency_scope": "beta_suff_in_arg = m + 1 and the M^(4(m+1)(p-1)) loss are proved for #3597's specific kernel bound (6), weighted interpolation (10), boundary absorption (12)-(13), and Young cutoff estimate; global optimality/sharpness across alternative arguments is not claimed.",
         "scaling_atlas": scaling_atlas,
         "blowup_lower_bounds": blowup_table,
-        "moving_radius_optimality": moving_radius_table,
-        "p_gt_1_obstruction": {
+        "moving_radius_sufficiency": moving_radius_table,
+        "p_gt_1_estimate_loss": {
             "young_r_exponent_exact": str(young_r_exp),
-            "A_exponent_exact": str(A_pow_obstruction),
-            "M_exponent_general": str(M_pow_obstruction),
+            "A_exponent_exact": str(A_pow_loss),
+            "M_exponent_general": str(M_pow_loss),
             "M_exponent_m4_p1": 0,
             "M_exponent_m4_p1p5": 10,
-            "optimized_cutoff_still_gives_A_exp": str(sp.simplify(opt_A_exp * dual_y)),
-            "optimized_cutoff_still_gives_dp_exp": str(sp.simplify(opt_dp_exp * dual_y)),
+            "balanced_cutoff_still_gives_A_exp": str(sp.simplify(opt_A_exp * dual_y)),
+            "balanced_cutoff_still_gives_dp_exp": str(sp.simplify(opt_dp_exp * dual_y)),
         },
         "norm_gap_3d_verified": True,
         "arb_checks": arb_checks,
@@ -255,8 +262,8 @@ def main() -> None:
     (out_dir / "results_t3.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print("THEOREM 3 PASS:", json.dumps({
         "min_int_m": min_int_m,
-        "beta_min_4": moving_radius_table[1]["beta_min"],
-        "p1p5_M_exp": 10,
+        "beta_suff_4": moving_radius_table[1]["beta_suff_in_arg"],
+        "p1p5_M_exp_in_arg": 10,
         "L2_crit_3d": "7/4",
     }))
 

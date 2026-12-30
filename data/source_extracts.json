@@ -1,4 +1,13 @@
 {
+  "2206.12026": {
+    "arxiv": "2206.12026v1",
+    "journal_doi": "10.1007/s00033-022-01853-2",
+    "p_example": 4.0,
+    "p_inf_r": 2.0,
+    "pdf_sha256": "7c94d21b1fcbca78da912d3883ae45e716a144a92cbe2882d80071d9b612ef4a",
+    "r_example": 4.0,
+    "scaling_sum_limit": 1.0
+  },
   "2405.00324": {
     "arxiv": "2405.00324v1",
     "lambda_exp": -0.2857142857142857,
@@ -40,6 +49,11 @@
     ]
   },
   "manual_reading_only": [
+    {
+      "citation": "M. M. Rahman & K. Yamazaki (2022), Remarks on the global regularity issue of the two and a half dimensional Hall-magnetohydrodynamics system, Z. Angew. Math. Phys. 73(5):217, doi:10.1007/s00033-022-01853-2; Abstract, Theorem 2.2 Eq. (13), Sec. 3.1-3.2 Eqs. (34), (37), (39)-(40), and Remark 3.1 read directly from rendered PDF pp. 1, 5, 11.",
+      "id": "2206.12026v1",
+      "sha256": "7c94d21b1fcbca78da912d3883ae45e716a144a92cbe2882d80071d9b612ef4a"
+    },
     {
       "citation": "M. Dai & S.-J. Oh (2024/2026), BKM-type continuation criteria for Hall- and E-MHD, J. Math. Fluid Mech. 28(4), doi:10.1007/s00021-026-01066-x; Theorem 1.1 & Remark 3 read directly from rendered PDF pp. 1-3.",
       "id": "2407.04314v2",
@@ -119,6 +133,11 @@
       "citation": "Cutoff construction in coupled Hall-MHD referenced by #13232; downloaded PDF verified.",
       "id": "1903.03212",
       "sha256": "3e2468c2b465e35da5984364e3ba005536c30a8ab04bdd996b3e60eb61b48a24"
+    },
+    {
+      "citation": "M. M. Rahman & K. Yamazaki (Sep 2022), Z. Angew. Math. Phys. 73(5):217; Crossref metadata verified (matches arXiv:2206.12026v1).",
+      "id": "doi:10.1007/s00033-022-01853-2",
+      "sha256": null
     },
     {
       "citation": "Y. Ye & Y. Wang (Apr 2026), Math. Nachr. 299(6):1350-1357; Crossref metadata & abstract verified (paywalled full text not claimed as read).",

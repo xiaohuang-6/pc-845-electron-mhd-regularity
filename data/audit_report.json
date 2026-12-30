@@ -89,14 +89,14 @@
       "tol": 0.05
     },
     {
-      "claim": "Optimality check of moving-radius threshold A(t) = K M(t)^5 at m = 4",
+      "claim": "Sufficiency check of moving-radius threshold A(t) = K M(t)^5 at m = 4 within #3597's interpolation/absorption step",
       "flagged": false,
       "id": "AUD-09",
-      "note": "Exact optimality confirmed: beta_min(m) = m + 1 gives 5 at unique minimal integer order m = 4.",
+      "note": "Confirmed within #3597's specific weighted interpolation (10) and boundary absorption step: beta_suff(m) = m + 1 gives 5 at minimal integer order m = 4 for Eq. (6) (not claimed globally optimal across alternative arguments).",
       "recomputed": 5.0,
       "rel_diff": 0.0,
       "reported": 5.0,
-      "source": "OpenRSI #3597 (PCR-3597, Yu & Qian 2026) Sec. 2",
+      "source": "OpenRSI #3597 (PCR-3597, Yu & Qian 2026) Sec. 2-4",
       "tol": 1e-12
     },
     {
@@ -131,6 +131,17 @@
       "reported": 1.0,
       "source": "Theorem 1B PDE verification (emhd_25d_sim.py)",
       "tol": 1e-12
+    },
+    {
+      "claim": "Consistency of Rahman-Yamazaki 2/p + 2/r = 1 with Theorem 1A exponent r = 2q/(q-2) at p=q=4 (and endpoint p=inf -> r=2)",
+      "flagged": false,
+      "id": "AUD-13",
+      "note": "Exact match: Theorem 1A's L^p_t L^q_x criterion for isotropic 2.5D E-MHD is already implied by Rahman-Yamazaki Theorem 2.2 (u = 0). Beyond Thm 2.2, Theorem 1A contributes the L^2_t BMO(R^2) endpoint for J^3, the explicit traceless-Hessian factor-of-2 constant 1/(2*nu), and anisotropic mu != nu / vertical-only mu=0 H^2 x H^1 bounds. Note: 2206.12026 is also absent from the PC-000845.json source list.",
+      "recomputed": 1.0,
+      "rel_diff": 0.0,
+      "reported": 1.0,
+      "source": "arXiv:2206.12026v1 Theorem 2.2 Eq. (13) (ZAMP 73(5):217)",
+      "tol": 1e-12
     }
   ],
   "flagged_ids": [
@@ -139,6 +150,11 @@
     "AUD-11"
   ],
   "manual_reading_only": [
+    {
+      "citation": "M. M. Rahman & K. Yamazaki (2022), Remarks on the global regularity issue of the two and a half dimensional Hall-magnetohydrodynamics system, Z. Angew. Math. Phys. 73(5):217, doi:10.1007/s00033-022-01853-2; Abstract, Theorem 2.2 Eq. (13), Sec. 3.1-3.2 Eqs. (34), (37), (39)-(40), and Remark 3.1 read directly from rendered PDF pp. 1, 5, 11.",
+      "id": "2206.12026v1",
+      "sha256": "7c94d21b1fcbca78da912d3883ae45e716a144a92cbe2882d80071d9b612ef4a"
+    },
     {
       "citation": "M. Dai & S.-J. Oh (2024/2026), BKM-type continuation criteria for Hall- and E-MHD, J. Math. Fluid Mech. 28(4), doi:10.1007/s00021-026-01066-x; Theorem 1.1 & Remark 3 read directly from rendered PDF pp. 1-3.",
       "id": "2407.04314v2",
@@ -220,6 +236,11 @@
       "sha256": "3e2468c2b465e35da5984364e3ba005536c30a8ab04bdd996b3e60eb61b48a24"
     },
     {
+      "citation": "M. M. Rahman & K. Yamazaki (Sep 2022), Z. Angew. Math. Phys. 73(5):217; Crossref metadata verified (matches arXiv:2206.12026v1).",
+      "id": "doi:10.1007/s00033-022-01853-2",
+      "sha256": null
+    },
+    {
       "citation": "Y. Ye & Y. Wang (Apr 2026), Math. Nachr. 299(6):1350-1357; Crossref metadata & abstract verified (paywalled full text not claimed as read).",
       "id": "doi:10.1002/mana.70146",
       "sha256": null
@@ -245,8 +266,8 @@
       "sha256": null
     }
   ],
-  "n_checked_by_calculation": 12,
+  "n_checked_by_calculation": 13,
   "n_flagged": 3,
-  "n_manual_reading_only": 21,
+  "n_manual_reading_only": 23,
   "problem": "PC-845"
 }

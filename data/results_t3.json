@@ -90,46 +90,46 @@
     }
   ],
   "checked_exact": true,
-  "moving_radius_optimality": [
+  "moving_radius_sufficiency": [
     {
-      "beta_min": 4,
+      "beta_suff_in_arg": 4,
       "k2_high_tail_converges": false,
       "k2_high_tail_exp": "1/2",
       "m": 3,
-      "p_gt_1_obstruction_M_exp_at_p_1p5": "8",
+      "p_gt_1_loss_M_exp_at_p_1p5": "8",
       "r_deriv_bounds": [
         3,
         9
       ]
     },
     {
-      "beta_min": 5,
+      "beta_suff_in_arg": 5,
       "k2_high_tail_converges": true,
       "k2_high_tail_exp": "-1/2",
       "m": 4,
-      "p_gt_1_obstruction_M_exp_at_p_1p5": "10",
+      "p_gt_1_loss_M_exp_at_p_1p5": "10",
       "r_deriv_bounds": [
         5,
         13
       ]
     },
     {
-      "beta_min": 6,
+      "beta_suff_in_arg": 6,
       "k2_high_tail_converges": true,
       "k2_high_tail_exp": "-3/2",
       "m": 5,
-      "p_gt_1_obstruction_M_exp_at_p_1p5": "12",
+      "p_gt_1_loss_M_exp_at_p_1p5": "12",
       "r_deriv_bounds": [
         7,
         17
       ]
     },
     {
-      "beta_min": 7,
+      "beta_suff_in_arg": 7,
       "k2_high_tail_converges": true,
       "k2_high_tail_exp": "-5/2",
       "m": 6,
-      "p_gt_1_obstruction_M_exp_at_p_1p5": "14",
+      "p_gt_1_loss_M_exp_at_p_1p5": "14",
       "r_deriv_bounds": [
         9,
         21
@@ -137,13 +137,13 @@
     }
   ],
   "norm_gap_3d_verified": true,
-  "p_gt_1_obstruction": {
+  "p_gt_1_estimate_loss": {
     "A_exponent_exact": "4*p - 4",
     "M_exponent_general": "4*(m + 1)*(p - 1)",
     "M_exponent_m4_p1": 0,
     "M_exponent_m4_p1p5": 10,
-    "optimized_cutoff_still_gives_A_exp": "4*p - 4",
-    "optimized_cutoff_still_gives_dp_exp": "p",
+    "balanced_cutoff_still_gives_A_exp": "4*p - 4",
+    "balanced_cutoff_still_gives_dp_exp": "p",
     "young_r_exponent_exact": "2"
   },
   "scaling_atlas": [
@@ -208,5 +208,6 @@
       "s_crit_H": "11/5 (b), 16/5 (a)"
     }
   ],
-  "theorem": "Theorem 3 \u2014 Unified critical scaling atlas, exact dot H^s blow-up lower bounds, optimality of #3597's moving-radius (m=4, beta=5), and p>1 obstruction"
+  "sufficiency_scope": "beta_suff_in_arg = m + 1 and the M^(4(m+1)(p-1)) loss are proved for #3597's specific kernel bound (6), weighted interpolation (10), boundary absorption (12)-(13), and Young cutoff estimate; global optimality/sharpness across alternative arguments is not claimed.",
+  "theorem": "Theorem 3 \u2014 Unified critical scaling atlas, exact dot H^s blow-up lower bounds, sufficiency of #3597's moving-radius (m=4, beta=5) within its interpolation/absorption argument, and p>1 exponent loss in that estimate"
 }

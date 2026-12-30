@@ -511,7 +511,7 @@ def main() -> None:
     sym = verify_symbolic_25d_identities()
     num = verify_arb_norms_and_gaps()
     payload = {
-        "theorem": "Theorem 1 — 2.5D resistive E-MHD traceless-Hessian div-curl cancellation, J^3 in L^2_t BMO / L^2_t L^infty criterion, and sharp 2*sqrt(2)*sqrt(mu*nu) threshold",
+        "theorem": "Theorem 1 — 2.5D resistive E-MHD traceless-Hessian div-curl cancellation, J^3 in L^2_t BMO endpoint & explicit L^2_t L^infty constant 1/(2*nu) (extending Rahman-Yamazaki 2022 Thm 2.2), and elementary 2*sqrt(2)*sqrt(mu*nu) threshold",
         "symbolic": sym,
         "numerical_arb": num,
         "checked_exact": True,

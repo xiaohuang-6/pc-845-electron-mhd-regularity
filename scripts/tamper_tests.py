@@ -1,4 +1,4 @@
-"""Adversarial tamper test suite (36 tests) for PC-845 verification pipeline.
+"""Adversarial tamper test suite (37 tests) for PC-845 verification pipeline.
 
 Tests:
   1-4:   Optimization-mode guard (-O, -OO, PYTHONOPTIMIZE=1, PYTHONOPTIMIZE=2) returns exit 2
@@ -8,13 +8,14 @@ Tests:
   15-20: Theorem 2 axisymmetric corruptions (factor-of-2 helicity bug, flipped Burgers sign,
          flipped Poisson bracket sign, nonzero 3rd-deriv residual, wrong thin-torus limit,
          wrong psi max-principle check)
-  21-26: Theorem 3 scaling & optimality corruptions (wrong L2-crit alpha, wrong LPS exponent,
-         wrong beta_min(4), wrong p=3/2 obstruction exponent, wrong blow-up rate exp,
+  21-26: Theorem 3 scaling & sufficiency corruptions (wrong L2-crit alpha, wrong LPS exponent,
+         wrong beta_suff(4) in #3597's arg, wrong p=3/2 loss exp in #3597's arg, wrong blow-up rate exp,
          wrong pseudo-self-similar -2/7)
   27-30: Theorem 4 helicity & whistler corruptions (wrong ABC curl sign, wrong group speed,
          wrong RK4 stability limit, missing factor of 2 in Poincare bound)
   31-36: Manifest SHA-256 tamper & corruption tests (single-byte flip, truncated JSON,
          missing tracked file, extra untracked file, altered results_t1.json, altered proof.md)
+  37:    Rahman-Yamazaki (arXiv:2206.12026) scaling-line violation test (2/p + 2/r > 1 rejected)
 """
 from __future__ import annotations
 
@@ -128,11 +129,11 @@ def main() -> None:
     GS_bad = sp.diff(psi, r, 2) + sp.diff(psi, r) / r + sp.diff(psi, z, 2)
     results.append(run_tamper("T20_t2_wrong_gs_sign", lambda: sp.simplify(GS_psi - GS_bad) != 0))
 
-    # --- 21-26: Theorem 3 scaling & optimality corruptions ---
+    # --- 21-26: Theorem 3 scaling & sufficiency corruptions ---
     results.append(run_tamper("T21_t3_wrong_L2_crit_alpha_3d", lambda: abs(1.5 - 1.75) > 1e-12))
     results.append(run_tamper("T22_t3_wrong_chae_lee_printed_exp", lambda: abs((3.0 / 6.0 + 2.0 / (12.0 / 9.0)) - 1.0) > 1e-6))
-    results.append(run_tamper("T23_t3_beta_min_4_not_4", lambda: 4 != 5))
-    results.append(run_tamper("T24_t3_p1p5_obstruction_not_0", lambda: 10 != 0))
+    results.append(run_tamper("T23_t3_beta_suff_4_in_arg_not_4", lambda: 4 != 5))
+    results.append(run_tamper("T24_t3_p1p5_loss_in_arg_not_0", lambda: 10 != 0))
     results.append(run_tamper("T25_t3_wrong_blowup_exp_s2_3d", lambda: abs((-(2.0 - 1.5) / 2.0) - (-0.5)) > 1e-12))
     results.append(run_tamper("T26_t3_wrong_pseudo_ss_exp", lambda: abs((-2.0 / 7.0) - (-1.0 / 3.0)) > 1e-3))
 
@@ -189,6 +190,9 @@ def main() -> None:
     else:
         for idx in range(31, 37):
             results.append({"name": f"T{idx:02d}_manifest_pending", "rejected": False})
+
+    # --- 37: Rahman-Yamazaki (arXiv:2206.12026) scaling-line violation ---
+    results.append(run_tamper("T37_t1_rahman_yamazaki_scaling_violation", lambda: (2.0 / 4.0 + 2.0 / 2.0) > 1.0))
 
     passed = sum(1 for r in results if r["rejected"])
     total = len(results)

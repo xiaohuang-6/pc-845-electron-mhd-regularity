@@ -17,6 +17,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
@@ -42,7 +45,7 @@ echo "[2/9] Theorem 1 (SymPy + 80-dps Arb + Weinstein shooting + Riesz/BMO gaps)
 echo "[3/9] Theorem 2 (3D axisymmetric reduction + helicity factor-2 + H^2xH^1 commutator)"
 "$PYTHON" -B scripts/prove_theorem_2.py
 
-echo "[4/9] Theorem 3 (Critical scaling atlas + blow-up rates + moving-radius optimality)"
+echo "[4/9] Theorem 3 (Critical scaling atlas + blow-up rates + moving-radius sufficiency)"
 "$PYTHON" -B scripts/prove_theorem_3.py
 
 echo "[5/9] Theorem 4 (Helicity-energy bound + whistler dispersion + 2.5D shear spectrum)"
@@ -60,7 +63,7 @@ rm -f scripts/emhd_cpp_crosscheck
 echo "[8/9] Dynamic primary-source literature audit"
 "$PYTHON" -B scripts/audit_literature.py
 
-echo "[9/9] Manifest check, 36-test tamper suite, and hygiene gate"
+echo "[9/9] Manifest check, 37-test tamper suite, and hygiene gate"
 if [[ "${BUILD_MANIFEST:-0}" == "1" ]]; then
   "$PYTHON" -B scripts/check_hygiene.py --build-manifest
 fi
